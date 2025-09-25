@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Diagrama de Equilíbrio Ferro-Carbono (Fe-C) - Interativo e Detalhado</title>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  #controls { margin-bottom: 20px; }
+  label { margin-right: 10px; }
+  input { width: 80px; margin-right: 20px; }
+  #info { 
+    margin-top: 20px; 
+    font-weight: bold;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #e0ffe0;
+    color: #333;
+  }
+  #info h4 {
+    margin-top: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+  }
+  #download-btn {
+      margin-top: 10px;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+  }
+  #reference-section {
+    margin-top: 40px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  #reference-section h3 {
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+  }
+  .flex-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .flex-item {
+    text-align: center;
+    max-width: 300px;
+  }
+  .flex-item img {
+    max-width: 100%;
+    height: auto;
+    margin-top: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+</style>
+</head>
+<body>
+<h2>Diagrama de Equilíbrio Ferro-Carbono (Fe-C)</h2>
+<h3>Análise Interativa de Fases e Microestruturas</h3>
+
+<div id="controls">
+  <label>Teor de Carbono (%C):</label>
+  <input type="number" id="carbono" step="0.001" value="0.400">
+  <label>Temperatura (°C):</label>
+  <input type="number" id="temperatura" step="1" value="900">
+  <button onclick="plotPonto()">Plotar ponto</button>
+</div>
+
+<div id="plot" style="width:100%;height:800px;"></div>
+<div id="info"></div>
+
+<div id="reference-section">
+  <h3>Guia de Referência Metalúrgica</h3>
+  
+  <h4>Estruturas Atômicas do Ferro</h4>
+  <div class="flex-container">
+    <div class="flex-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Ferro_alfa.svg/1200px-Ferro_alfa.svg.png" alt="Estrutura Cúbica de Corpo Centrado (BCC)">
+      <p><b>Ferrita (α, δ)</b>: Estrutura Cúbica de Corpo Centrado (BCC)</p>
+      <p>É a estrutura do ferro-alfa. A solubilidade de carbono é muito baixa.</p>
+    </div>
+    <div class="flex-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Ferro_gamma.svg/1200px-Ferro_gamma.svg.png" alt="Estrutura Cúbica de Face Centrada (FCC)">
+      <p><b>Austenita (γ)</b>: Estrutura Cúbica de Face Centrada (FCC)</p>
+      <p>A estrutura do ferro-gama. A maior solubilidade de carbono ocorre nesta fase.</p>
+    </div>
+  </div>
+
+  <h4>Microconstituintes e Microestruturas</h4>
+  <div class="flex-container">
+    <div class="flex-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Perlita.svg/1200px-Perlita.svg.png" alt="Perlita">
+      <p><b>Perlita</b>: Mistura de Ferrita e Cementita em lamelas.</p>
+      <p>Microestrutura eutetóide. Ocorre a 727°C e 0,76%C.</p>
+    </div>
+    <div class="flex-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Cementita.svg/1200px-Cementita.svg.png" alt="Cementita">
+      <p><b>Cementita (Fe₃C)</b>: Carbureto de Ferro</p>
+      <p>Uma fase dura e frágil com alta concentração de carbono (6,69% C).</p>
+    </div>
+  </div>
+
+  <h4>Propriedades Mecânicas (Valores Típicos)</h4>
+  <table>
+    <thead>
+      <tr>
+        <th>Fase / Microconstituinte</th>
+        <th>Dureza (HB)</th>
+        <th>Resistência à Tração (MPa)</th>
+        <th>Ductilidade (Alongamento %)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ferrita (α)</td>
+        <td>~90</td>
+        <td>~280</td>
+        <td>~40</td>
+      </tr>
+      <tr>
+        <td>Austenita (γ)</td>
+        <td>~180</td>
+        <td>~600</td>
+        <td>~60</td>
+      </tr>
+      <tr>
+        <td>Perlita</td>
+        <td>~200</td>
+        <td>~600 - 1200</td>
+        <td>~10 - 20</td>
+      </tr>
+      <tr>
+        <td>Cementita (Fe₃C)</td>
+        <td>~800</td>
+        <td>~50</td>
+        <td>~0</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <h4>Fontes de Referência</h4>
+  <ul>
+    <li><b>Livros:</b>
+      <ul>
+        <li>Callister, W. D., & Rethwisch, D. G. (2018). <i>Ciência e Engenharia de Materiais: Uma Introdução.</i> 10ª Edição.</li>
+        <li>Abbaschian, R., & Abbaschian, L. (2005). <i>Physical Metallurgy Principles.</i> 4ª Edição.</li>
+      </ul>
+    </li>
+    <li><b>Organizações e Institutos:</b>
+      <ul>
+        <li><b>ASTM International:</b> Padrões para testes e especificações de materiais.</li>
+        <li><b>ASM International:</b> Sociedade de Metalurgia, fornece dados e diagramas de fase.</li>
+      </ul>
+    </li>
+    <li><b>Sites e Bases de Dados:</b>
+      <ul>
+        <li><b>NIST (National Institute of Standards and Technology):</b> Banco de dados de materiais termodinâmicos.</li>
+        <li><b>MatWeb:</b> Base de dados de propriedades de materiais online.</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+
+<script>
+// DADOS DE REFERÊNCIA PARA CÁLCULO E LÓGICA (versão mais concisa e precisa)
+const feCData_calc = {
+  liquidus: [
+    { c: 0.0, T: 1538 }, { c: 0.53, T: 1495 }, { c: 4.3, T: 1148 }
+  ],
+  peritectic_line: [
+    { c: 0.09, T: 1495 }, { c: 0.17, T: 1495 }
+  ],
+  solidus_hypo: [
+    { c: 0.0, T: 1394 }, { c: 0.09, T: 1495 }, { c: 0.17, T: 1495 }
+  ],
+  solidus_hiper: [
+    { c: 0.17, T: 1495 }, { c: 2.11, T: 1148 }
+  ],
+  ferrite_austenite_line: [
+    { c: 0.0, T: 912 }, { c: 0.76, T: 727 }
+  ],
+  austenite_cementite_line: [
+    { c: 0.76, T: 727 }, { c: 2.11, T: 1148 }
+  ],
+  eutectoid_line: [
+    { c: 0.022, T: 727 }, { c: 0.76, T: 727 }
+  ],
+  castiron_austenite_line: [
+    { c: 2.11, T: 1148 }, { c: 4.3, T: 1148 }
+  ],
+  alpha_solubility_line: [
+    { c: 0.0, T: 912 }, { c: 0.022, T: 727 }
+  ]
+};
+
+// DADOS DE REFERÊNCIA PARA VISUALIZAÇÃO GRÁFICA (versão com mais pontos para curvas suaves)
+const feCData_visual = {
+  liquidus: [
+    { c: 0.0, T: 1538 }, { c: 0.1, T: 1520 }, { c: 0.17, T: 1512 }, { c: 0.3, T: 1502 }, { c: 0.53, T: 1495 }, { c: 0.7, T: 1480 }, { c: 1.0, T: 1452 }, { c: 1.5, T: 1370 }, { c: 2.0, T: 1250 }, { c: 2.5, T: 1180 }, { c: 3.0, T: 1160 }, { c: 3.5, T: 1152 }, { c: 4.3, T: 1148 }, { c: 5.0, T: 1148 }
+  ],
+  peritectic_line: [
+    { c: 0.09, T: 1495 }, { c: 0.17, T: 1495 }
+  ],
+  solidus: [
+    { c: 0.0, T: 1394 }, { c: 0.09, T: 1495 }, { c: 0.17, T: 1495 }, { c: 0.53, T: 1495 }, { c: 2.11, T: 1148 }, { c: 4.3, T: 1148 }
+  ],
+  eutectoid_line: [
+    { c: 0.022, T: 727 }, { c: 0.76, T: 727 }, { c: 6.69, T: 727 }
+  ],
+  ferrite_austenite_line: [
+    { c: 0.0, T: 912 }, { c: 0.1, T: 870 }, { c: 0.2, T: 815 }, { c: 0.3, T: 785 }, { c: 0.4, T: 755 }, { c: 0.5, T: 740 }, { c: 0.76, T: 727 }
+  ],
+  austenite_cementite_line: [
+    { c: 0.76, T: 727 }, { c: 1.0, T: 800 }, { c: 1.5, T: 900 }, { c: 2.11, T: 1148 }
+  ]
+};
+
+const metallurgyData = {
+  classificacao: {
+    'low-carbon': { range: [0, 0.25], tipo: "Aço de Baixo Carbono", usos: "Boa soldabilidade, boa forjabilidade. Usado em chapas, arames, parafusos.", desvantagens: "Baixa dureza e resistência.", rede: "BCC/FCC" },
+    'medium-carbon': { range: [0.25, 0.60], tipo: "Aço de Médio Carbono", usos: "Boa resistência mecânica e dureza, adequado para tratamento térmico. Usado em virabrequins, eixos, engrenagens.", desvantagens: "Menor ductilidade e soldabilidade que aços de baixo carbono.", rede: "BCC/FCC" },
+    'high-carbon': { range: [0.60, 2.11], tipo: "Aço de Alto Carbono", usos: "Alta dureza e resistência ao desgaste após tratamento térmico. Usado em ferramentas de corte, molas.", desvantagens: "Baixa ductilidade e soldabilidade, frágil em estado bruto.", rede: "BCC/FCC" },
+    'cast-iron': { range: [2.11, 6.69], tipo: "Ferro Fundido", usos: "Excelente fluidez, alta resistência à compressão, bom amortecimento de vibrações. Usado em blocos de motor, bases de máquinas.", desvantagens: "Frágil, baixa resistência à tração e ductilidade.", rede: "Mista (Grafita/Cementita em matriz de Ferrita/Perlita)" }
+  },
+  fase: {
+    'ferrita': { rede: 'Cúbica de Corpo Centrado (BCC)' },
+    'austenita': { rede: 'Cúbica de Face Centrada (FCC)' },
+    'cementita': { rede: 'Ortorrômbica' }
+  }
+};
+
+const phaseColors = {
+  liquid: 'rgba(255, 182, 193, 0.5)',
+  austenite: 'rgba(173, 216, 230, 0.5)',
+  ferrite_delta: 'rgba(255, 255, 0, 0.5)',
+  ferrite_alpha: 'rgba(144, 238, 144, 0.5)',
+  cementite: 'rgba(192, 192, 192, 0.5)',
+};
+
+function cToF(c) { return (c * 9/5) + 32; }
+
+function interp(val, curve, findX = false) {
+  const preparedCurve = [...curve].sort((a, b) => findX ? a.T - b.T : a.c - b.c);
+  const startVal = findX ? preparedCurve[0].T : preparedCurve[0].c;
+  const endVal = findX ? preparedCurve[preparedCurve.length - 1].T : preparedCurve[preparedCurve.length - 1].c;
+
+  if (val <= startVal) return findX ? preparedCurve[0].c : preparedCurve[0].T;
+  if (val >= endVal) return findX ? preparedCurve[preparedCurve.length - 1].c : preparedCurve[preparedCurve.length - 1].T;
+  
+  for (let i = 0; i < preparedCurve.length - 1; i++) {
+    const p1 = preparedCurve[i], p2 = preparedCurve[i+1];
+    const valA = findX ? p1.T : p1.c;
+    const valB = findX ? p2.T : p2.c;
+    
+    if ((val >= valA && val <= valB) || (val >= valB && val <= valA)) {
+      const t = (val - valA) / (valB - valA);
+      const resA = findX ? p1.c : p1.T;
+      const resB = findX ? p2.c : p2.T;
+      return resA + t * (resB - resA);
+    }
+  }
+  return null;
+}
+
+function createTrace(name, curve, color, dash) {
+  return {
+    x: curve.map(p => p.c),
+    y: curve.map(p => p.T),
+    mode: 'lines',
+    name: name,
+    line: { color: color, width: 2, dash: dash }
+  };
+}
+
+const fillTraces = [
+  { x: [0, 6.69, 4.3, 0.53, 0], y: [1538, 1148, 1148, 1495, 1538], fill: 'toself', fillcolor: phaseColors.liquid, line: { color: 'transparent' }, hoverinfo: 'none', showlegend: false },
+  { x: [0, 0.09, 0.17, 0.09, 0], y: [1394, 1495, 1495, 1394, 1394], fill: 'toself', fillcolor: phaseColors.ferrite_delta, line: { color: 'transparent' }, hoverinfo: 'none', showlegend: false },
+  { x: [0.17, 2.11, 0.76, 0.09, 0.17], y: [1495, 1148, 727, 1394, 1495], fill: 'toself', fillcolor: phaseColors.austenite, line: { color: 'transparent' }, hoverinfo: 'none', showlegend: false },
+  { x: [0, 0.022, 0.022, 0, 0], y: [0, 727, 0, 0, 0], fill: 'toself', fillcolor: phaseColors.ferrite_alpha, line: { color: 'transparent' }, hoverinfo: 'none', showlegend: false }
+];
+
+const traces = [
+  ...fillTraces,
+  createTrace('Liquidus (L)', feCData_visual.liquidus, 'red'),
+  createTrace('Peritética', feCData_visual.peritectic_line, 'orange'),
+  createTrace('Solidus', feCData_visual.solidus, 'blue'),
+  createTrace('A3 (γ-α)', feCData_visual.ferrite_austenite_line, 'purple', 'dot'),
+  createTrace('Acm (γ-Fe₃C)', feCData_visual.austenite_cementite_line, 'brown', 'dot'),
+  createTrace('A1 (727°C)', feCData_visual.eutectoid_line, 'green', 'dash')
+];
+
+const annotations = [
+  { x: 0.05, y: 1550, text: 'L', showarrow: false },
+  { x: 0.01, y: 1450, text: 'δ', showarrow: false },
+  { x: 0.1, y: 1510, text: 'L + δ', showarrow: false },
+  { x: 0.1, y: 1450, text: 'δ + γ', showarrow: false },
+  { x: 0.5, y: 1300, text: 'γ', showarrow: false },
+  { x: 1.0, y: 1400, text: 'L + γ', showarrow: false },
+  { x: 3.5, y: 1300, text: 'L + γ', showarrow: false },
+  { x: 0.3, y: 800, text: 'γ + α', showarrow: false },
+  { x: 1.5, y: 900, text: 'γ + Fe₃C', showarrow: false },
+  { x: 0.3, y: 500, text: 'α + Perlita', showarrow: false },
+  { x: 1.5, y: 500, text: 'Perlita + Fe₃C', showarrow: false }
+];
+
+const layout = {
+  title: 'Diagrama de Equilíbrio Ferro-Carbono (Fe-C)',
+  xaxis: {
+    title: 'Teor de Carbono (% em peso)',
+    range: [0, 5],
+    tickvals: [0, 0.022, 0.76, 2.11, 4.3, 5],
+    ticktext: ['0', '0.022', '0.76', '2.11', '4.3', '5']
+  },
+  yaxis: {
+    title: 'Temperatura (°C)',
+    range: [0, 1600],
+    tickvals: [0, 727, 912, 1148, 1394, 1495, 1538],
+    ticktext: ['0', '727 (A1)', '912', '1148', '1394', '1495', '1538']
+  },
+  yaxis2: {
+    title: 'Temperatura (°F)',
+    overlaying: 'y',
+    side: 'right',
+    range: [cToF(0), cToF(1600)],
+    tickvals: [cToF(0), cToF(727), cToF(912), cToF(1148), cToF(1394), cToF(1495), cToF(1538)]
+  },
+  annotations: annotations,
+  legend: { x: 1.05, y: 1 }
+};
+
+Plotly.newPlot('plot', traces, layout);
+
+function plotPonto() {
+  const c = parseFloat(document.getElementById('carbono').value);
+  const T = parseFloat(document.getElementById('temperatura').value);
+
+  const currentTraces = document.getElementById('plot').data.length;
+  if (currentTraces > traces.length) Plotly.deleteTraces('plot', -1);
+
+  const ponto = {
+    x: [c], y: [T],
+    mode: 'markers+text',
+    text: [`(${c}%C, ${T}°C)`],
+    textposition: 'top center',
+    marker: { color: 'red', size: 12 },
+    name: 'Ponto de Análise'
+  };
+  Plotly.addTraces('plot', ponto);
+
+  let fase = '', infoOutput = '';
+  let f1 = null, f2 = null;
+  let c_left = null, c_right = null;
+
+  const c_eutectoid = 0.76;
+  const c_eutectic = 4.3;
+  const c_ferrite_eutectoid = 0.022;
+  const c_gamma_eutectoid = 0.76;
+  const c_cementite = 6.69;
+  const c_transicao_ferro_aco = 2.11;
+  const T_eutectoid = 727;
+  const T_eutectic = 1148;
+
+  const T_a3_calc = interp(c, feCData_calc.ferrite_austenite_line);
+  const T_acm_calc = interp(c, feCData_calc.austenite_cementite_line);
+  const T_liquidus_calc = interp(c, feCData_calc.liquidus);
+  const T_solidus_calc = c <= c_transicao_ferro_aco ? interp(c, feCData_calc.solidus_hypo.concat(feCData_calc.solidus_hiper)) : interp(c, feCData_calc.castiron_austenite_line);
+  
+  const isHypoeutectoid = c <= c_eutectoid;
+  const isHypereutectoid = c > c_eutectoid && c <= c_transicao_ferro_aco;
+  const isCastIron = c > c_transicao_ferro_aco;
+  const isSteel = c <= c_transicao_ferro_aco;
+
+  if (Math.abs(c - c_eutectoid) < 0.001 && Math.abs(T - T_eutectoid) < 0.001) {
+      fase = '100% Perlita'; f1 = 1; f2 = 0;
+      c_left = c_ferrite_eutectoid; c_right = c_gamma_eutectoid;
+      document.getElementById('info').style.backgroundColor = '#e0ffe0';
+  } else if (Math.abs(c - c_eutectic) < 0.001 && Math.abs(T - T_eutectic) < 0.001) {
+      fase = '100% Ledeburita'; f1 = 1; f2 = 0;
+      c_left = c_gamma_eutectoid; c_right = c_cementite;
+      document.getElementById('info').style.backgroundColor = '#e0ffe0';
+  } else if (Math.abs(c - c_transicao_ferro_aco) < 0.001 && T > T_eutectoid && T < T_eutectic) {
+      fase = 'Fronteira Aço / Ferro Fundido';
+      document.getElementById('info').style.backgroundColor = '#e0ffe0';
+      f1 = null; f2 = null;
+  } else if (T > T_liquidus_calc) {
+      fase = 'Líquido (L)'; document.getElementById('info').style.backgroundColor = phaseColors.liquid;
+  } else if (T > T_eutectic) {
+      if (isSteel) {
+          fase = 'Líquido + Austenita (γ)';
+          c_left = interp(T, feCData_calc.solidus_hypo.concat(feCData_calc.solidus_hiper), true);
+          c_right = interp(T, feCData_calc.liquidus, true);
+          const denominator = c_right - c_left;
+          if (denominator !== 0) { f1 = (c_right - c) / denominator; f2 = 1 - f1; } else { f1 = 1; f2 = 0; }
+          document.getElementById('info').style.background = `linear-gradient(to right, ${phaseColors.liquid}, ${phaseColors.austenite})`;
+      } else if (isCastIron) {
+          fase = 'Líquido + Austenita (γ)';
+          c_left = interp(T, feCData_calc.castiron_austenite_line, true);
+          c_right = interp(T, feCData_calc.liquidus, true);
+          const denominator = c_right - c_left;
+          if (denominator !== 0) { f1 = (c_right - c) / denominator; f2 = 1 - f1; } else { f1 = 1; f2 = 0; }
+          document.getElementById('info').style.background = `linear-gradient(to right, ${phaseColors.liquid}, ${phaseColors.austenite})`;
+      }
+  } else if (T > T_eutectoid) {
+      if (isHypoeutectoid) {
+          if (T > T_a3_calc) {
+              fase = 'Austenita (γ)'; document.getElementById('info').style.backgroundColor = phaseColors.austenite;
+              f1 = null; f2 = null;
+          } else {
+              fase = 'Austenita (γ) + Ferrita (α)';
+              c_left = interp(T, feCData_calc.alpha_solubility_line, true);
+              c_right = interp(T, feCData_calc.ferrite_austenite_line, true);
+              const denominator = c_right - c_left;
+              if (denominator !== 0) { f1 = (c_right - c) / denominator; f2 = 1 - f1; } else { f1 = 1; f2 = 0; }
+              document.getElementById('info').style.background = `linear-gradient(to right, ${phaseColors.ferrite_alpha}, ${phaseColors.austenite})`;
+          }
+      } else if (isHypereutectoid) {
+          if (T > T_acm_calc) {
+              fase = 'Austenita (γ)'; document.getElementById('info').style.backgroundColor = phaseColors.austenite;
+              f1 = null; f2 = null;
+          } else {
+              fase = 'Austenita (γ) + Cementita (Fe₃C)';
+              c_left = interp(T, feCData_calc.austenite_cementite_line, true);
+              c_right = c_cementite;
+              const denominator = c_right - c_left;
+              if (denominator !== 0) { f1 = (c_right - c) / denominator; f2 = 1 - f1; } else { f1 = 1; f2 = 0; }
+              document.getElementById('info').style.background = `linear-gradient(to right, ${phaseColors.austenite}, ${phaseColors.cementite})`;
+          }
+      } else if (isCastIron) {
+          fase = 'Austenita (γ) + Cementita (Fe₃C)';
+          c_left = interp(T, feCData_calc.castiron_austenite_line, true);
+          c_right = c_cementite;
+          const denominator = c_right - c_left;
+          if (denominator !== 0) { f1 = (c_right - c) / denominator; f2 = 1 - f1; } else { f1 = 1; f2 = 0; }
+          document.getElementById('info').style.background = `linear-gradient(to right, ${phaseColors.austenite}, ${phaseColors.cementite})`;
+      }
+  } else { // Abaixo da linha eutetóide (T <= 727)
+      if (isHypoeutectoid) {
+          fase = 'Ferrita (α) + Perlita';
+          c_left = c_ferrite_eutectoid; c_right = c_gamma_eutectoid;
+          const denominator = c_right - c_left;
+          if (denominator !== 0) { f1 = (c_right - c) / denominator; f2 = (c - c_left) / denominator; } else { f1 = 1; f2 = 0; }
+          document.getElementById('info').style.background = `linear-gradient(to right, ${phaseColors.ferrite_alpha}, ${phaseColors.cementite})`;
+      } else if (isHypereutectoid) {
+          fase = 'Perlita + Cementita (Fe₃C)';
+          c_left = c_gamma_eutectoid; c_right = c_cementite;
+          const denominator = c_right - c_left;
+          if (denominator !== 0) { f1 = (c_right - c) / denominator; f2 = (c - c_left) / denominator; } else { f1 = 1; f2 = 0; }
+          document.getElementById('info').style.background = `linear-gradient(to right, ${phaseColors.ferrite_alpha}, ${phaseColors.cementite})`;
+      } else if (isCastIron) {
+          fase = 'Perlita + Ledeburita + Cementita';
+          c_left = c_eutectic; c_right = c_cementite;
+          const denominator = c_right - c_left;
+          if (denominator !== 0) { f1 = (c_right - c) / denominator; f2 = (c - c_left) / denominator; } else { f1 = 1; f2 = 0; }
+          document.getElementById('info').style.background = `linear-gradient(to right, ${phaseColors.ferrite_alpha}, ${phaseColors.cementite})`;
+      }
+  }
+
+  // --- Final Output ---
+  let classificacao = Object.values(metallurgyData.classificacao).find(item => c >= item.range[0] && c < item.range[1]);
+
+  infoOutput = `Ponto: ${c}%C, ${T}°C<br>→ Fase(s): <b>${fase}</b>`;
+
+  if (f1 !== null && f2 !== null) {
+      let f1_name = '', f2_name = '';
+
+      if (fase.includes('Líquido + Ferrita')) { f1_name = 'Líquido'; f2_name = 'Ferrita δ'; }
+      else if (fase.includes('Líquido + Austenita')) { f1_name = 'Líquido'; f2_name = 'Austenita γ'; }
+      else if (fase.includes('Ferrita δ + Austenita')) { f1_name = 'Ferrita δ'; f2_name = 'Austenita γ'; }
+      else if (fase.includes('Austenita + Ferrita')) { f1_name = 'Ferrita α'; f2_name = 'Austenita γ'; }
+      else if (fase.includes('Ferrita (α) + Perlita')) { f1_name = 'Ferrita α pro-eutetóide'; f2_name = 'Perlita'; }
+      else if (fase.includes('Austenita + Cementita')) { f1_name = 'Austenita γ'; f2_name = 'Cementita Fe₃C'; }
+      else if (fase.includes('Perlita + Cementita')) { f1_name = 'Perlita'; f2_name = 'Cementita Fe₃C pró-eutetóide'; }
+      else if (fase.includes('Perlita + Ledeburita')) { f1_name = 'Ledeburita'; f2_name = 'Cementita'; }
+      else { f1_name = 'Fase 1'; f2_name = 'Fase 2'; }
+
+      infoOutput += `<br><br><b>Análise da Regra da Alavanca:</b>`;
+      infoOutput += `<br>Alavanca da esquerda: ${c_left.toFixed(3)}% C`;
+      infoOutput += `<br>Alavanca da direita: ${c_right.toFixed(3)}% C`;
+      infoOutput += `<br>Fração de ${f1_name}: ${(f1 * 100).toFixed(2)}%`;
+      infoOutput += `<br>Fração de ${f2_name}: ${(f2 * 100).toFixed(2)}%`;
+  }
+
+  if (classificacao) {
+      infoOutput += `<h4>Análise e Recomendações</h4>`;
+      infoOutput += `<b>Classificação:</b> ${classificacao.tipo}<br>`;
+      infoOutput += `<b>Rede Atômica:</b> ${classificacao.rede}<br>`;
+      infoOutput += `<b>Usos Comuns:</b> ${classificacao.usos}<br>`;
+      infoOutput += `<b>Contraindicações:</b> ${classificacao.desvantagens}`;
+  }
+  
+  document.getElementById('info').innerHTML = infoOutput;
+}
+</script>
+</body>
+</html>
